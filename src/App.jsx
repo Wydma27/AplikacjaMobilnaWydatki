@@ -9,6 +9,18 @@ import BudgetPlan from './pages/BudgetPlan';
 import LoginPage from './pages/LoginPage';
 import BottomNav from './components/BottomNav';
 import Goals from './pages/Goals';
+import Profile from './pages/Profile';
+import Settings from './pages/Settings';
+
+function App() {
+  return (
+    <BrowserRouter>
+      <BudgetProvider>
+        <AppContent />
+      </BudgetProvider>
+    </BrowserRouter>
+  );
+}
 
 const AppContent = () => {
   const { currentUser } = useBudget();
@@ -18,29 +30,21 @@ const AppContent = () => {
   }
 
   return (
-    <BrowserRouter>
-      <div className="app-container">
-        <Routes>
-          <Route path="/" element={<Dashboard />} />
-          <Route path="/history" element={<History />} />
-          <Route path="/stats" element={<Statistics />} />
-          <Route path="/add" element={<AddTransaction />} />
-          <Route path="/budget" element={<BudgetPlan />} />
-          <Route path="/goals" element={<Goals />} />
-          <Route path="*" element={<Navigate to="/" replace />} />
-        </Routes>
-        <BottomNav />
-      </div>
-    </BrowserRouter>
+    <div className="app-container">
+      <Routes>
+        <Route path="/" element={<Dashboard />} />
+        <Route path="/history" element={<History />} />
+        <Route path="/stats" element={<Statistics />} />
+        <Route path="/add" element={<AddTransaction />} />
+        <Route path="/budget" element={<BudgetPlan />} />
+        <Route path="/goals" element={<Goals />} />
+        <Route path="/profile" element={<Profile />} />
+        <Route path="/settings" element={<Settings />} />
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
+      <BottomNav />
+    </div>
   );
 };
-
-function App() {
-  return (
-    <BudgetProvider>
-      <AppContent />
-    </BudgetProvider>
-  );
-}
 
 export default App;

@@ -16,6 +16,18 @@
   --success: #10b981;
   --danger: #ef4444;
   --warning: #f59e0b;
+
+  --card-bg: rgba(255, 255, 255, 0.05);
+}
+
+[data-theme='light'] {
+  --bg-dark: #f1f5f9;
+  --bg-panel: rgba(255, 255, 255, 0.7);
+  --glass-border: rgba(0, 0, 0, 0.1);
+  --glass-shadow: 0 4px 30px rgba(0, 0, 0, 0.05);
+  --text-main: #1e293b;
+  --text-muted: #64748b;
+  --card-bg: rgba(0, 0, 0, 0.02);
 }
 
 * {
@@ -242,4 +254,52 @@ p { color: var(--text-muted); }
 select.glass-input option {
   background: var(--bg-dark);
   color: var(--text-main);
+}
+
+.profile-avatar {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  font-weight: bold;
+  color: white;
+  margin: 0 auto 1rem;
+  box-shadow: 0 0 20px var(--primary-glow);
+}
+
+.stat-card {
+  padding: 1rem;
+  border-radius: 16px;
+  background: var(--card-bg);
+  border: 1px solid var(--glass-border);
+}
+
+.insight-card {
+  border-left: 4px solid var(--primary);
+  padding: 1rem;
+  background: var(--card-bg);
+  border-radius: 0 12px 12px 0;
+  margin-bottom: 1rem;
+}
+
+.profile-link {
+  display: flex !important;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 16px !important;
+  text-decoration: none;
+  color: inherit;
+  width: 100%;
+  transition: background 0.2s;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+.profile-link:active {
+  background: rgba(255, 255, 255, 0.1);
 }

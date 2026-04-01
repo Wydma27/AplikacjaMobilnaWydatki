@@ -13,10 +13,24 @@ export const BudgetProvider = ({ children }) => {
   });
   
   const [data, setData] = useState(() => {
-    return currentUser ? loadData(currentUser) : { transactions: [], budgetLimits: {} };
+    return currentUser ? loadData(currentUser) : { 
+      transactions: [], 
+      budgetLimits: {}, 
+      goals: [],
+      settings: { currency: 'PLN', notificationsEnabled: true } 
+    };
   });
   
+  const [theme, setTheme] = useState(() => {
+    return localStorage.getItem('app_theme') || 'dark';
+  });
+
   const [selectedDate, setSelectedDate] = useState(new Date());
+
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', theme);
+    localStorage.setItem('app_theme', theme);
+  }, [theme]);
 
   useEffect(() => {
     if (currentUser) {
@@ -116,6 +130,16 @@ export const BudgetProvider = ({ children }) => {
       }
     }));
   };
+  
+  const updateSettings = (newSettings) => {
+    setData(prev => ({
+      ...prev,
+      settings: {
+        ...(prev.settings || { currency: 'PLN' }),
+        ...newSettings
+      }
+    }));
+  };
 
   const nextMonth = () => {
     const next = new Date(selectedDate);
@@ -187,9 +211,13 @@ export const BudgetProvider = ({ children }) => {
     addAmountToGoal,
     deleteGoal,
     updateBudgetLimit,
+    updateSettings,
+    settings: data.settings || { currency: 'PLN', notificationsEnabled: true },
     nextMonth,
     prevMonth,
-    setSelectedDate
+    setSelectedDate,
+    theme,
+    toggleTheme: () => setTheme(prev => prev === 'dark' ? 'light' : 'dark')
   };
 
   return (

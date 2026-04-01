@@ -1,5 +1,5 @@
 import React from 'react';
-import { Home, PieChart, Clock, Target, Plus } from 'lucide-react';
+import { Home, PieChart, Clock, Target, Plus, User } from 'lucide-react';
 import { useLocation, useNavigate } from 'react-router-dom';
 
 const BottomNav = () => {
@@ -8,10 +8,10 @@ const BottomNav = () => {
 
   const navItems = [
     { path: '/', label: 'Główna', icon: <Home size={22} /> },
-    { path: '/history', label: 'Historia', icon: <Clock size={22} /> },
-    { path: '/add', label: 'Dodaj', icon: <Plus size={28} />, isCenter: true },
     { path: '/stats', label: 'Statystyki', icon: <PieChart size={22} /> },
+    { path: '/add', label: 'Dodaj', icon: <Plus size={28} />, isCenter: true },
     { path: '/goals', label: 'Cele', icon: <Target size={22} /> },
+    { path: '/profile', label: 'Profil', icon: <User size={22} /> },
   ];
 
   return (

@@ -1,12 +1,14 @@
 import React from 'react';
 import { useBudget } from '../context/BudgetContext';
-import { TrendingUp, TrendingDown, ArrowRight } from 'lucide-react';
+import { TrendingUp, TrendingDown, ArrowRight, User } from 'lucide-react';
 import { format } from 'date-fns';
 import { pl } from 'date-fns/locale';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
+import { Lightbulb, Info } from 'lucide-react';
 
 const Dashboard = () => {
-  const { stats, currentMonthTransactions, categories, selectedDate, nextMonth, prevMonth, currentUser, logout } = useBudget();
+  const { stats, currentMonthTransactions, categories, selectedDate, nextMonth, prevMonth, currentUser } = useBudget();
+  const navigate = useNavigate();
 
   const getCategoryTheme = (id) => categories.find(c => c.id === id) || categories[categories.length - 1];
 
@@ -17,8 +19,25 @@ const Dashboard = () => {
           <p style={{ fontSize: '0.9rem', color: 'var(--text-muted)' }}>Cześć, <strong style={{color: 'var(--text-main)', textTransform: 'capitalize'}}>{currentUser}</strong>!</p>
           <h1 style={{ fontSize: '1.5rem', margin: 0 }}>Twój Budżet</h1>
         </div>
-        <button onClick={logout} title="Wyloguj się" style={{ border: 'none', cursor: 'pointer', width: '40px', height: '40px', borderRadius: '50%', background: 'linear-gradient(45deg, var(--secondary), var(--primary))', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-          <span style={{ fontWeight: 'bold' }}>👤</span>
+        <button 
+          onClick={() => navigate('/profile')} 
+          title="Profil" 
+          style={{ 
+            border: '1px solid var(--glass-border)', 
+            cursor: 'pointer', 
+            width: '42px', 
+            height: '42px', 
+            borderRadius: '12px', 
+            background: 'var(--bg-panel)', 
+            backdropFilter: 'blur(10px)',
+            display: 'flex', 
+            alignItems: 'center', 
+            justifyContent: 'center',
+            color: 'var(--primary)',
+            boxShadow: 'var(--glass-shadow)'
+          }}
+        >
+          <User size={20} />
         </button>
       </div>
 
@@ -58,7 +77,7 @@ const Dashboard = () => {
         </div>
       </div>
 
-      <Link to="/goals" className="fade-in glass-panel" style={{ textDecoration: 'none', color: 'inherit', display: 'flex', alignItems: 'center', gap: '15px', padding: '1.2rem', marginBottom: '1.5rem', background: 'linear-gradient(135deg, rgba(244,114,182,0.1), rgba(99,102,241,0.1))', border: '1px solid rgba(244,114,182,0.3)', cursor: 'pointer' }}>
+      <Link to="/goals" className="glass-panel" style={{ textDecoration: 'none', color: 'inherit', display: 'flex', alignItems: 'center', gap: '15px', padding: '1.2rem', marginBottom: '1.5rem', background: 'linear-gradient(135deg, rgba(244,114,182,0.1), rgba(99,102,241,0.1))', border: '1px solid rgba(244,114,182,0.3)', cursor: 'pointer' }}>
         <div style={{ fontSize: '2.5rem' }}>🐷</div>
         <div style={{ flex: 1 }}>
           <h3 style={{ margin: '0 0 4px 0', color: '#f472b6', fontSize: '1.1rem' }}>Moje Skarbonki</h3>
@@ -66,6 +85,33 @@ const Dashboard = () => {
         </div>
         <ArrowRight size={20} color="var(--text-muted)" />
       </Link>
+
+      <div className="glass-panel" style={{ padding: '1.2rem', marginBottom: '1.5rem' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '1rem' }}>
+          <Lightbulb size={20} color="var(--warning)" />
+          <h3 style={{ margin: 0, fontSize: '1.1rem' }}>Budżetowy Asystent</h3>
+        </div>
+        
+        {stats.expense > stats.income && stats.income > 0 ? (
+          <div className="insight-card" style={{ borderLeftColor: 'var(--danger)' }}>
+            <p style={{ margin: 0, fontSize: '0.9rem', color: 'var(--text-main)' }}>
+              Twoje wydatki w tym miesiącu przewyższają dochody. Rozważ ograniczenie kategorii opcjonalnych.
+            </p>
+          </div>
+        ) : stats.expense > 0 ? (
+          <div className="insight-card" style={{ borderLeftColor: 'var(--success)' }}>
+            <p style={{ margin: 0, fontSize: '0.9rem', color: 'var(--text-main)' }}>
+              Świetnie! Twoje wydatki stanowią tylko {((stats.expense / stats.income) * 100).toFixed(0)}% Twoich zarobków.
+            </p>
+          </div>
+        ) : (
+          <div className="insight-card" style={{ borderLeftColor: 'var(--accent)' }}>
+            <p style={{ margin: 0, fontSize: '0.9rem', color: 'var(--text-main)' }}>
+              Zacznij dodawać transakcje, aby otrzymać spersonalizowane porady finansowe.
+            </p>
+          </div>
+        )}
+      </div>
 
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>
         <h3 style={{ fontSize: '1.2rem', margin: 0 }}>Ostatnie Transakcje</h3>
