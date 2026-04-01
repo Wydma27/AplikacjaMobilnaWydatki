@@ -104,3 +104,16 @@ export const saveData = (username, data) => {
   const userKey = `${STORAGE_KEY}_${username}`;
   localStorage.setItem(userKey, JSON.stringify(data));
 };
+
+export const changeUserPassword = (username, oldPassword, newPassword) => {
+  const users = JSON.parse(localStorage.getItem(USERS_DB_KEY) || '{}');
+  if (users[username] !== oldPassword) return { success: false, error: 'Błędne obecne hasło!' };
+  users[username] = newPassword;
+  localStorage.setItem(USERS_DB_KEY, JSON.stringify(users));
+  return { success: true };
+};
+
+export const wipeUserData = (username) => {
+  const userKey = `${STORAGE_KEY}_${username}`;
+  localStorage.removeItem(userKey);
+};

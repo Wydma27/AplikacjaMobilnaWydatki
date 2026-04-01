@@ -11,6 +11,7 @@ import BottomNav from './components/BottomNav';
 import Goals from './pages/Goals';
 import Profile from './pages/Profile';
 import Settings from './pages/Settings';
+import Subscriptions from './pages/Subscriptions';
 
 function App() {
   return (
@@ -38,6 +39,7 @@ const AppContent = () => {
         <Route path="/add" element={<AddTransaction />} />
         <Route path="/budget" element={<BudgetPlan />} />
         <Route path="/goals" element={<Goals />} />
+        <Route path="/subscriptions" element={<Subscriptions />} />
         <Route path="/profile" element={<Profile />} />
         <Route path="/settings" element={<Settings />} />
         <Route path="*" element={<Navigate to="/" replace />} />

@@ -113,7 +113,14 @@ const Goals = () => {
                     </p>
                   </div>
                 </div>
-                <button onClick={() => deleteGoal(goal.id)} style={{ background: 'transparent', border: 'none', color: 'var(--text-muted)', cursor: 'pointer', opacity: 0.6 }}>
+                <button 
+                  onClick={() => {
+                    if(window.confirm(`Czy na pewno chcesz rozbić skarbonkę "${goal.name}"?\nZebrana kwota (${goal.savedAmount.toFixed(2)} PLN) wróci na Twoje główne saldo.`)) {
+                      deleteGoal(goal.id);
+                    }
+                  }} 
+                  style={{ background: 'transparent', border: 'none', color: 'var(--text-muted)', cursor: 'pointer', opacity: 0.6 }}
+                >
                   <Icons.Trash2 size={18} />
                 </button>
               </div>

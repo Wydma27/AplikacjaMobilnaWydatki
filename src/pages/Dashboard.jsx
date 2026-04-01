@@ -86,6 +86,15 @@ const Dashboard = () => {
         <ArrowRight size={20} color="var(--text-muted)" />
       </Link>
 
+      <Link to="/subscriptions" className="glass-panel" style={{ textDecoration: 'none', color: 'inherit', display: 'flex', alignItems: 'center', gap: '15px', padding: '1.2rem', marginBottom: '1.5rem', background: 'linear-gradient(135deg, rgba(239, 68, 68, 0.1), rgba(220, 38, 38, 0.05))', border: '1px solid rgba(239, 68, 68, 0.2)', cursor: 'pointer' }}>
+        <div style={{ fontSize: '2.5rem' }}>🔄</div>
+        <div style={{ flex: 1 }}>
+          <h3 style={{ margin: '0 0 4px 0', color: 'var(--danger)', fontSize: '1.1rem' }}>Stałe Wydatki</h3>
+          <p style={{ margin: 0, fontSize: '0.85rem', color: 'var(--text-muted)' }}>Zarządzaj subskrypcjami i rachunkami</p>
+        </div>
+        <ArrowRight size={20} color="var(--text-muted)" />
+      </Link>
+
       <div className="glass-panel" style={{ padding: '1.2rem', marginBottom: '1.5rem' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '1rem' }}>
           <Lightbulb size={20} color="var(--warning)" />

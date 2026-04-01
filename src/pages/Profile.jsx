@@ -54,19 +54,6 @@ const Profile = () => {
           </div>
           <ChevronRight size={18} color="var(--text-muted)" style={{ pointerEvents: 'none' }} />
         </Link>
-
-        <div style={{ height: '1px', background: 'var(--glass-border)', margin: '0 16px' }} />
-
-        {/* Privacy & Security */}
-        <Link to="/settings" className="profile-link">
-          <div style={{ display: 'flex', alignItems: 'center', gap: '12px', pointerEvents: 'none' }}>
-            <div style={{ background: 'rgba(236, 72, 153, 0.1)', padding: '8px', borderRadius: '10px', color: 'var(--secondary)' }}>
-              <Shield size={20} />
-            </div>
-            <span style={{ fontWeight: 500 }}>Prywatność i bezpieczeństwo</span>
-          </div>
-          <ChevronRight size={18} color="var(--text-muted)" style={{ pointerEvents: 'none' }} />
-        </Link>
       </div>
 
       {/* Logout Button */}
